@@ -13,8 +13,13 @@ function json_response(array $data, int $status = 200): void
 function session_start_safe(): void
 {
     if (session_status() === PHP_SESSION_NONE) {
+        // /var/lib/php/sessions is owned by www-data; use /tmp so the
+        // built-in dev server (and cPanel PHP) can read AND delete sessions.
+        ini_set('session.save_path', '/tmp');
         $is_https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
         session_set_cookie_params([
+            'lifetime' => 0,
+            'path'     => '/',
             'httponly' => true,
             'samesite' => 'Lax',
             'secure'   => $is_https,

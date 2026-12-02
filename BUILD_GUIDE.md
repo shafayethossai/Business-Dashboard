@@ -49,7 +49,7 @@ After each phase: **test it yourself → git commit → tick the box → next ph
 - [x] Phase 2 — Database
 - [x] Phase 3 — Public API (product + order)
 - [x] Phase 4 — Customer landing page + order form + success page
-- [ ] Phase 5 — Admin login + auth API
+- [x] Phase 5 — Admin login + auth API
 - [ ] Phase 6 — Admin orders dashboard
 - [ ] Phase 7 — Admin products (add / edit / upload / copy links)
 - [ ] Phase 8 — Telegram notification + static pages
