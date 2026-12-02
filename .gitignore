@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output
+frontend/dist/
+
+# Real credentials — never commit
+public_html/api/config.php
+
+# User uploads (keep the .htaccess and .gitkeep placeholders)
+public_html/uploads/*
+!public_html/uploads/.htaccess
+!public_html/uploads/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
