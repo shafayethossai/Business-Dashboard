@@ -1,6 +1,5 @@
-# Block PHP execution in uploads — prevents uploaded-file exploits
-Options -Indexes
-php_flag engine off
+# Block PHP execution in uploads — uploaded files must never run as PHP
 <FilesMatch "\.php$">
-    Deny from all
+    Require all denied
 </FilesMatch>
+php_flag engine off

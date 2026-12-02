@@ -1,9 +1,11 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import ProductPage    from './pages/ProductPage'
-import SuccessPage    from './pages/SuccessPage'
-import LoginPage      from './pages/admin/LoginPage'
-import DashboardPage  from './pages/admin/DashboardPage'
-import ProtectedRoute from './components/ProtectedRoute'
+import ProductPage     from './pages/ProductPage'
+import SuccessPage     from './pages/SuccessPage'
+import LoginPage       from './pages/admin/LoginPage'
+import DashboardPage   from './pages/admin/DashboardPage'
+import ProductsPage    from './pages/admin/ProductsPage'
+import ProductFormPage from './pages/admin/ProductFormPage'
+import ProtectedRoute  from './components/ProtectedRoute'
 
 // Placeholder for pages built in later phases
 const Placeholder = ({ title }) => (
@@ -24,9 +26,9 @@ export default function App() {
         <Route path="/admin/login" element={<LoginPage />} />
 
         {/* Admin pages — protected */}
-        <Route path="/admin/products/new"      element={<ProtectedRoute><Placeholder title="নতুন পণ্য" /></ProtectedRoute>} />
-        <Route path="/admin/products/:id/edit" element={<ProtectedRoute><Placeholder title="পণ্য সম্পাদনা" /></ProtectedRoute>} />
-        <Route path="/admin/products"          element={<ProtectedRoute><Placeholder title="পণ্য তালিকা" /></ProtectedRoute>} />
+        <Route path="/admin/products/new"      element={<ProtectedRoute><ProductFormPage /></ProtectedRoute>} />
+        <Route path="/admin/products/:id/edit" element={<ProtectedRoute><ProductFormPage /></ProtectedRoute>} />
+        <Route path="/admin/products"          element={<ProtectedRoute><ProductsPage /></ProtectedRoute>} />
         <Route path="/admin"                   element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
 
         {/* Static pages (Phase 8) */}

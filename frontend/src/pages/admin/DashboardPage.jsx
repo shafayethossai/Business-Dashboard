@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 
 const STATUS_OPTS = [
   { value: 'pending',   label: 'অপেক্ষমাণ',     cls: 'bg-yellow-100 text-yellow-800' },
@@ -189,10 +189,16 @@ export default function DashboardPage() {
       {/* Sticky header */}
       <header className="sticky top-0 z-20 bg-white border-b border-gray-100 px-4 py-3 flex items-center justify-between shadow-sm">
         <h1 className="text-base font-bold text-gray-800">👗 মামার শপ</h1>
-        <button onClick={logout}
-          className="text-sm text-gray-500 border border-gray-200 rounded-lg px-3 py-1.5 hover:bg-gray-50 active:bg-gray-100">
-          লগআউট
-        </button>
+        <div className="flex items-center gap-2">
+          <Link to="/admin/products"
+            className="text-sm text-gray-500 border border-gray-200 rounded-lg px-3 py-1.5 hover:bg-gray-50">
+            পণ্য
+          </Link>
+          <button onClick={logout}
+            className="text-sm text-gray-500 border border-gray-200 rounded-lg px-3 py-1.5 hover:bg-gray-50 active:bg-gray-100">
+            লগআউট
+          </button>
+        </div>
       </header>
 
       <div className="max-w-lg mx-auto px-4 pb-10">

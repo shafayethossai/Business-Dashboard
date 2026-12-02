@@ -51,7 +51,7 @@ After each phase: **test it yourself → git commit → tick the box → next ph
 - [x] Phase 4 — Customer landing page + order form + success page
 - [x] Phase 5 — Admin login + auth API
 - [x] Phase 6 — Admin orders dashboard
-- [ ] Phase 7 — Admin products (add / edit / upload / copy links)
+- [x] Phase 7 — Admin products (add / edit / upload / copy links)
 - [ ] Phase 8 — Telegram notification + static pages
 - [ ] Phase 9 — Full testing on phone + demo for uncle
 - [ ] Phase 10 — (after hosting bought) Go live, Pixel, Facebook, TikTok
