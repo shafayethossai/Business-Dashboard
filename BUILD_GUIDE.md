@@ -47,7 +47,7 @@ After each phase: **test it yourself → git commit → tick the box → next ph
 
 - [x] Phase 1 — Project skeleton
 - [x] Phase 2 — Database
-- [ ] Phase 3 — Public API (product + order)
+- [x] Phase 3 — Public API (product + order)
 - [ ] Phase 4 — Customer landing page + order form + success page
 - [ ] Phase 5 — Admin login + auth API
 - [ ] Phase 6 — Admin orders dashboard
