@@ -5,3 +5,12 @@
 body {
   font-family: 'Hind Siliguri', sans-serif;
 }
+
+/* Hide scrollbar on the image gallery while keeping swipe functionality */
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

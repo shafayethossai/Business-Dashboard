@@ -32,17 +32,33 @@ if (!$product) {
 
 $sizes = json_decode($product['sizes'], true);
 
-// --- Validate size ---
-$selected_size = trim($body['selected_size'] ?? '');
-if (!in_array($selected_size, $sizes, true)) {
-    json_response(['ok' => false, 'error' => 'সঠিক সাইজ নির্বাচন করুন।'], 422);
+// --- Validate size_quantities: {"M":1,"L":2} ---
+$size_quantities = $body['size_quantities'] ?? null;
+if (!is_array($size_quantities) || empty($size_quantities)) {
+    json_response(['ok' => false, 'error' => 'কমপক্ষে একটি সাইজ বেছে নিন।'], 422);
 }
 
-// --- Validate quantity ---
-$quantity = (int)($body['quantity'] ?? 0);
-if ($quantity < 1 || $quantity > 10) {
-    json_response(['ok' => false, 'error' => 'পরিমাণ ১ থেকে ১০ এর মধ্যে হতে হবে।'], 422);
+$quantity      = 0;
+$size_parts    = [];
+foreach ($size_quantities as $sz => $qty) {
+    $qty = (int)$qty;
+    if ($qty <= 0) continue;                              // skip sizes with 0 qty
+    if (!in_array($sz, $sizes, true)) {
+        json_response(['ok' => false, 'error' => 'সঠিক সাইজ নির্বাচন করুন।'], 422);
+    }
+    $quantity   += $qty;
+    $size_parts[] = "{$sz}×{$qty}";
 }
+
+if ($quantity === 0) {
+    json_response(['ok' => false, 'error' => 'কমপক্ষে একটি সাইজ বেছে নিন।'], 422);
+}
+if ($quantity > 10) {
+    json_response(['ok' => false, 'error' => 'সর্বোচ্চ ১০টি অর্ডার করা যাবে।'], 422);
+}
+
+// Store as human-readable string e.g. "M×1, L×2"
+$selected_size = implode(', ', $size_parts);
 
 // --- Validate name ---
 $customer_name = trim($body['customer_name'] ?? '');

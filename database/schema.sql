@@ -52,7 +52,7 @@ CREATE TABLE IF NOT EXISTS orders (
   product_title   VARCHAR(200) NOT NULL,
   unit_price      INT          NOT NULL,
   quantity        INT          NOT NULL,
-  selected_size   VARCHAR(10)  NOT NULL,
+  selected_size   VARCHAR(200) NOT NULL,  -- e.g. "M×1, L×2" for multi-size orders
   delivery_area   ENUM('inside_dhaka','outside_dhaka') NOT NULL,
   delivery_charge INT          NOT NULL,
   total_amount    INT          NOT NULL,
